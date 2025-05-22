@@ -1,28 +1,28 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { createBrowserRouter, RouterProvider } from 'react-router'
-import MainLayouts from './layouts/MainLayouts.jsx'
-import AddTask from './components/AddTask.jsx'
-import Error from './components/Error.jsx'
-import Home from './components/Home.jsx'
-import AuthLayouts from './layouts/AuthLayouts.jsx'
-import Login from './components/Login.jsx'
-import SignUp from './components/SignUp.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import MainLayouts from "./layouts/MainLayouts.jsx";
+import AddTask from "./components/AddTask.jsx";
+import Error from "./components/Error.jsx";
+import Home from "./components/Home.jsx";
+import AuthLayouts from "./layouts/AuthLayouts.jsx";
+import Login from "./components/Login.jsx";
+import SignUp from "./components/SignUp.jsx";
+import AuthProvider from "./Provider/AuthProvider.jsx";
 
 const router = createBrowserRouter([
   {
-    path:'/',
+    path: "/",
     Component: MainLayouts,
-    children:[
-      {index: true, Component: Home},
+    children: [
+      { index: true, Component: Home },
       {
-        path: '/addTask',
-        Component: AddTask
+        path: "/addTask",
+        Component: AddTask,
       },
-
-    ]
+    ],
   },
   {
     path: "/auth",
@@ -34,18 +34,20 @@ const router = createBrowserRouter([
       },
       {
         path: "/auth/signup",
-        Component: SignUp
+        Component: SignUp,
       },
     ],
   },
   {
-    path: '/*',
-    Component: Error
-  }
-])
+    path: "/*",
+    Component: Error,
+  },
+]);
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
-  </StrictMode>,
-)
+    <AuthProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </AuthProvider>
+  </StrictMode>
+);
