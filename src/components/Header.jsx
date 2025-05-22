@@ -46,7 +46,7 @@ const Header = () => {
       </nav>
       {/* right */}
       <nav>
-        <Link to="/login" className="text-blue-500 hover:underline">
+        <Link to="/auth/login" className="text-blue-500 hover:underline">
           Login / Signup
         </Link>
       </nav>

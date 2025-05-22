@@ -7,6 +7,9 @@ import MainLayouts from './layouts/MainLayouts.jsx'
 import AddTask from './components/AddTask.jsx'
 import Error from './components/Error.jsx'
 import Home from './components/Home.jsx'
+import AuthLayouts from './layouts/AuthLayouts.jsx'
+import Login from './components/Login.jsx'
+import SignUp from './components/SignUp.jsx'
 
 const router = createBrowserRouter([
   {
@@ -20,6 +23,20 @@ const router = createBrowserRouter([
       },
 
     ]
+  },
+  {
+    path: "/auth",
+    element: <AuthLayouts></AuthLayouts>,
+    children: [
+      {
+        path: "/auth/login",
+        Component: Login,
+      },
+      {
+        path: "/auth/signup",
+        Component: SignUp
+      },
+    ],
   },
   {
     path: '/*',
