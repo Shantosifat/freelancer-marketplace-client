@@ -1,11 +1,118 @@
-import React from 'react';
+import React, { useEffect, useState, use } from "react";
+import { Link } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
+import Swal from "sweetalert2";
 
 const PostedTask = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  const { user } = use(AuthContext); // ⛔️ Ensure you provide user context
+  const [tasks, setTasks] = useState([]);
+
+  useEffect(() => {
+    if (user?.email) {
+      fetch(`http://localhost:3000/addTask?email=${user.email}`)
+        .then((res) => res.json())
+        .then((data) => setTasks(data));
+    }
+  }, [user?.email]);
+
+  const handleDelete = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      console.log(result.isConfirmed);
+      if (result.isConfirmed) {
+        // start deleting the data
+
+        fetch(`http://localhost:3000/addTask/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            // console.log("after dlt", data);
+            if (data.deletedCount) {
+              Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success",
+              });
+            }
+          });
+      }
+    });
+  };
+
+  return (
+    <div className="overflow-x-auto p-6">
+      <h2 className="text-2xl font-bold mb-4 text-center">
+        📋 Your Posted Tasks
+      </h2>
+      <table className="table w-full border shadow-md">
+        <thead className="bg-gray-100 text-gray-700">
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Deadline</th>
+            <th>Budget</th>
+            <th className="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tasks.map((task) => (
+            <tr key={task._id} className="hover:bg-gray-50">
+              <td>{task.title}</td>
+              <td>{task.category}</td>
+              <td>{task.deadline}</td>
+              <td>${task.budget}</td>
+              <td className="space-x-2 text-center">
+                <Link to={`/updateTask/${task._id}`}>
+                  <button className="btn btn-sm bg-blue-600 text-white">
+                    Update
+                  </button>
+                </Link>
+                <button
+                  onClick={() => handleDelete(task._id)}
+                  className="btn btn-sm bg-red-500 text-white"
+                >
+                  Delete
+                </button>
+                <Link to={`/bids/${task._id}`}>
+                  <button className="btn btn-sm bg-purple-600 text-white">
+                    Bids
+                  </button>
+                </Link>
+              </td>
+            </tr>
+          ))}
+          {tasks.length === 0 && (
+            <tr>
+              <td colSpan="5" className="text-center text-gray-500 py-4">
+                No tasks found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
 };
 
 export default PostedTask;
+
+// if (confirm) {
+//   fetch(`http://localhost:3000/addTask/${id}`, {
+//     method: "DELETE",
+//   })
+//     .then((res) => res.json())
+//     .then((result) => {
+//       if (result.deletedCount > 0) {
+//         setTasks(tasks.filter((task) => task._id !== id));
+//         alert("Task deleted successfully");
+//       }
+//     });
+// }

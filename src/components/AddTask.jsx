@@ -139,7 +139,7 @@ const AddTask = () => {
             <label className="label">User Email</label>
             <input
               type="text"
-              name="quantity"
+              name="email"
               className="input w-full"
               placeholder="Enter email"
               required

@@ -15,6 +15,7 @@ import PostedTask from "./components/PostedTask.jsx";
 import BrowseTask from "./components/BrowseTask.jsx";
 import TaskDetails from "./components/TaskDetails.jsx";
 import Privateroute from "./Provider/Privateroute.jsx";
+import UpdateDetails from "./components/UpdateDetails.jsx";
 
 const router = createBrowserRouter([
   {
@@ -34,6 +35,11 @@ const router = createBrowserRouter([
         path: "/browse",
         loader: () => fetch("http://localhost:3000/addTask"),
         Component: BrowseTask,
+      },
+      {
+        path:'/updateTask/:id',
+        loader: ({ params }) => fetch(`http://localhost:3000/addTask/${params.id}`),
+        Component: UpdateDetails
       },
 
       {

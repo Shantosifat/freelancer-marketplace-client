@@ -1,17 +1,8 @@
-import React, { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 
 const BrowseTasks = () => {
     const allTasks = useLoaderData()
     // console.log(allTasks);
-//   const [tasks, setTasks] = useState([]);
-
-//   useEffect(() => {
-//     fetch("http://localhost:3000/addTask") // 🔁 Replace with your backend API
-//       .then((res) => res.json())
-//       .then((data) => setTasks(data))
-//       .catch((error) => console.error("Error fetching tasks:", error));
-//   }, []);
 
   return (
     <div className="p-6 md:p-12 lg:p-16">
