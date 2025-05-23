@@ -4,8 +4,11 @@ import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 
 const PostedTask = () => {
-  const { user } = use(AuthContext); // ⛔️ Ensure you provide user context
+  const { user } = use(AuthContext);
   const [tasks, setTasks] = useState([]);
+  const [bidsCount, setBidsCount] = useState(
+    parseInt(localStorage.getItem("bidsCount")) || 0
+  );
 
   useEffect(() => {
     if (user?.email) {
@@ -25,35 +28,41 @@ const PostedTask = () => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
-      console.log(result.isConfirmed);
       if (result.isConfirmed) {
-        // start deleting the data
-
         fetch(`http://localhost:3000/addTask/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
           .then((data) => {
-            // console.log("after dlt", data);
             if (data.deletedCount) {
               Swal.fire({
                 title: "Deleted!",
                 text: "Your file has been deleted.",
                 icon: "success",
               });
+              const remainingData = tasks.filter((task) => task._id !== id);
+              setTasks(remainingData);
             }
-            const remainingData = tasks.filter(task=>task._id !== id);
-            setTasks(remainingData)
           });
       }
     });
   };
 
+  const handleBidClick = () => {
+    const newCount = bidsCount + 1;
+    setBidsCount(newCount);
+    localStorage.setItem("bidsCount", newCount);
+  };
+
   return (
     <div className="overflow-x-auto p-6">
-      <h2 className="text-2xl font-bold mb-4 text-center">
+      <h2 className="text-2xl font-bold mb-2 text-center">
         📋 Your Posted Tasks
       </h2>
+      <p className="text-center text-purple-700 font-medium mb-4">
+        You bid for {bidsCount} opportunities.
+      </p>
+
       <table className="table w-full border shadow-md">
         <thead className="bg-gray-100 text-gray-700">
           <tr>
@@ -83,11 +92,14 @@ const PostedTask = () => {
                 >
                   Delete
                 </button>
-                <Link to={`/bids/${task._id}`}>
-                  <button className="btn btn-sm bg-purple-600 text-white">
+                
+                  <button
+                    onClick={handleBidClick}
+                    className="btn btn-sm bg-purple-600 text-white"
+                  >
                     Bids
                   </button>
-                </Link>
+                
               </td>
             </tr>
           ))}
@@ -105,4 +117,3 @@ const PostedTask = () => {
 };
 
 export default PostedTask;
-

@@ -15,7 +15,7 @@ const Home = () => {
         <WhyChooseUs />
         {/* Other sections like Featured Tasks, Testimonials, etc. */}
 
-        <div>mara khao</div>
+      
       </div>
   );
 };

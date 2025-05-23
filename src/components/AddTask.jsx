@@ -45,7 +45,7 @@ const AddTask = () => {
             icon: "success",
             draggable: true,
           });
-        //   form.reset()
+          form.reset()
         }
       });
   };
