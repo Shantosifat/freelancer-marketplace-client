@@ -14,7 +14,7 @@ const UpdateDetails = () => {
     console.log(updatedData);
 
     // send updated data to the db
-    fetch(`http://localhost:3000/addTask/${_id}`, {
+    fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

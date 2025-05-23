@@ -1,52 +1,39 @@
-const featuredTasks = [
-  {
-    title: "Logo Design for Startup",
-    budget: "$50 - $100",
-    deadline: "3 Days",
-    category: "Design",
-  },
-  {
-    title: "Fix React App Bugs",
-    budget: "$30",
-    deadline: "1 Day",
-    category: "Development",
-  },
-  {
-    title: "Translate Document (English to Spanish)",
-    budget: "$20",
-    deadline: "2 Days",
-    category: "Translation",
-  },
-];
+import React, { useEffect, useState } from "react";
 
 const FeaturedTasks = () => {
+  const [recentTasks, setRecentTasks] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/recentTasks")
+      .then((res) => res.json())
+      .then((data) => setRecentTasks(data));
+  }, []);
+
   return (
-    <section className="py-16 bg-white px-4">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-10 text-center">
-        Featured Tasks
+    <div className="p-6">
+      <h2 className="text-2xl font-bold mb-4 text-center">
+        🔥 Tasks Closing Soon
       </h2>
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {featuredTasks.map((task, idx) => (
-          <div
-            key={idx}
-            className="bg-gray-100 rounded-xl p-6 shadow hover:shadow-md transition"
-          >
-            <h3 className="text-lg font-semibold text-blue-600 mb-2">
-              {task.title}
-            </h3>
-            <p className="text-sm text-gray-700 mb-1">
-              <strong>Budget:</strong> {task.budget}
-            </p>
-            <p className="text-sm text-gray-700 mb-1">
-              <strong>Deadline:</strong> {task.deadline}
-            </p>
-            <p className="text-sm text-gray-700">
-              <strong>Category:</strong> {task.category}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+
+      {recentTasks.length === 0 ? (
+        <p className="text-center text-gray-500">No tasks found.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {recentTasks.map((task) => (
+            <div key={task._id} className="border p-4 shadow rounded-md">
+              <h3 className="text-xl font-semibold">{task.title}</h3>
+              <p className="text-gray-600">
+                Deadline: {new Date(task.deadline).toLocaleDateString()}
+              </p>
+              <p className="text-gray-600">Category: {task.category}</p>
+              <p className="text-gray-700 font-medium mt-2">
+                Budget: ${task.budget}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 };
 

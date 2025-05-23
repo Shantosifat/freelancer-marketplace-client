@@ -28,7 +28,7 @@ const AddTask = () => {
 
     // Submit task to db
 
-    fetch("http://localhost:3000/addTask", {
+    fetch("https://freelance-marketplace-server-tau.vercel.app/addTask", {
       method: "POST",
       headers: {
         "content-type": "application/json",

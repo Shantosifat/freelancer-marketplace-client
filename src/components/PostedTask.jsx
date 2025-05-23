@@ -12,7 +12,7 @@ const PostedTask = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/addTask?email=${user.email}`)
+      fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask?email=${user.email}`)
         .then((res) => res.json())
         .then((data) => setTasks(data));
     }
@@ -29,7 +29,7 @@ const PostedTask = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/addTask/${id}`, {
+        fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
@@ -59,7 +59,7 @@ const PostedTask = () => {
       <h2 className="text-2xl font-bold mb-2 text-center">
         📋 Your Posted Tasks
       </h2>
-      <p className="text-center text-purple-700 font-medium mb-4">
+      <p className="text-center text-green-500 font-medium mb-4">
         You bid for {bidsCount} opportunities.
       </p>
 

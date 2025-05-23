@@ -9,6 +9,7 @@ const Home = () => {
       <div>
 
         <Banner />
+        <FeaturedTasks></FeaturedTasks>
         {/* <FeaturedTasks /> */}
         {/* Existing Hero Section here */}
         <HowItWorks />
