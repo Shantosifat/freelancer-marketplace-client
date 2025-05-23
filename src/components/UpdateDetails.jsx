@@ -1,22 +1,48 @@
-import React from 'react';
-import { useLoaderData } from 'react-router';
+import React from "react";
+import { useLoaderData } from "react-router";
+import Swal from "sweetalert2";
 
 const UpdateDetails = () => {
-    const data = useLoaderData();
-    const {title, category, deadline, budget, description, name,email } = data;
-    const handleUpdateTask=e=>{
-        e.preventDefault()
-    }
-    return (
-         <div className="p-6 md:p-16">
+  const data = useLoaderData();
+  const { _id, title, category, deadline, budget, description, name, email } =
+    data;
+  const handleUpdatedTask = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const updatedData = Object.fromEntries(formData.entries());
+    console.log(updatedData);
+
+    // send updated data to the db
+    fetch(`http://localhost:3000/addTask/${_id}`, {
+      method: "PUT",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(updatedData),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        // console.log("after update", data);
+        if (data.modifiedCount) {
+          Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Updated Successfully",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+        }
+      });
+  };
+  return (
+    <div className="p-6 md:p-16">
       <div className="text-center space-y-4 mb-10">
         <h2 className="text-3xl md:text-4xl font-bold">📝 Update Task</h2>
         <h1>total {}</h1>
       </div>
 
-      <form
-       onSubmit={handleUpdateTask} 
-       className="space-y-6">
+      <form onSubmit={handleUpdatedTask} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Task Title */}
           <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
@@ -28,14 +54,18 @@ const UpdateDetails = () => {
               className="input w-full"
               placeholder="e.g. Build a landing page"
               required
-              
             />
           </fieldset>
 
           {/* Category */}
           <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
             <label className="label">Category</label>
-            <select name="category" defaultValue={category} className="select w-full" required>
+            <select
+              name="category"
+              defaultValue={category}
+              className="select w-full"
+              required
+            >
               <option value="">-- Select Category --</option>
               <option>Web Development</option>
               <option>Design</option>
@@ -112,11 +142,11 @@ const UpdateDetails = () => {
 
         {/* Submit Button */}
         <button type="submit" className="btn btn-primary w-full mt-6">
-           Update Task
+          Update Task
         </button>
       </form>
     </div>
-    );
+  );
 };
 
 export default UpdateDetails;

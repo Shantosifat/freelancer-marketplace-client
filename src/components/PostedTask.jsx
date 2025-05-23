@@ -42,6 +42,8 @@ const PostedTask = () => {
                 icon: "success",
               });
             }
+            const remainingData = tasks.filter(task=>task._id !== id);
+            setTasks(remainingData)
           });
       }
     });
@@ -104,15 +106,3 @@ const PostedTask = () => {
 
 export default PostedTask;
 
-// if (confirm) {
-//   fetch(`http://localhost:3000/addTask/${id}`, {
-//     method: "DELETE",
-//   })
-//     .then((res) => res.json())
-//     .then((result) => {
-//       if (result.deletedCount > 0) {
-//         setTasks(tasks.filter((task) => task._id !== id));
-//         alert("Task deleted successfully");
-//       }
-//     });
-// }
