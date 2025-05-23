@@ -1,10 +1,11 @@
 import React, { use, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 
 const Login = () => {
   const { signIn, googleSign } = use(AuthContext);
+  const location = useLocation()
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const handleLogin = (e) => {
@@ -18,6 +19,7 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         console.log(result.user);
+        navigate(`${location.state ? location.state : '/'}`);
       })
       .catch((error) => {
         console.log(error);

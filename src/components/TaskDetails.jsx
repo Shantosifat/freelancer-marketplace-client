@@ -1,15 +1,21 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useParams } from 'react-router';
+import Header from './Header';
+import Footer from './Footer';
 
 const TaskDetails = () => {
   const task = useLoaderData();
+  const {_id} = useParams()
+  console.log(task, _id);
 
-  if (!task) return <p className="text-center mt-10 text-gray-500">Loading...</p>;
+//   if (!task) return <p className="text-center mt-10 text-gray-500">Loading...</p>;
 
   const { title, description, category, budget, deadline } = task;
 
   return (
-    <div className="max-w-4xl mx-auto mt-10 p-6 rounded-xl shadow-xl bg-white border border-gray-200">
+    <div>
+        <Header></Header>
+        <div className="max-w-4xl mx-auto mt-10 p-6 rounded-xl shadow-xl bg-white border border-gray-200">
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-lg mb-6">
         <h1 className="text-3xl font-bold">{title}</h1>
@@ -38,6 +44,8 @@ const TaskDetails = () => {
           🚀 Apply to This Task
         </button>
       </div>
+    </div>
+    <Footer></Footer>
     </div>
   );
 };

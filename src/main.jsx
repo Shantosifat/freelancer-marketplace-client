@@ -14,6 +14,7 @@ import AuthProvider from "./Provider/AuthProvider.jsx";
 import PostedTask from "./components/PostedTask.jsx";
 import BrowseTask from "./components/BrowseTask.jsx";
 import TaskDetails from "./components/TaskDetails.jsx";
+import Privateroute from "./Provider/Privateroute.jsx";
 
 const router = createBrowserRouter([
   {
@@ -23,24 +24,36 @@ const router = createBrowserRouter([
       { index: true, Component: Home },
       {
         path: "/addTask",
-        Component: AddTask,
+        element: (
+          <Privateroute>
+            <AddTask></AddTask>
+          </Privateroute>
+        ),
       },
       {
         path: "/browse",
         loader: () => fetch("http://localhost:3000/addTask"),
         Component: BrowseTask,
       },
-      {
-        path: "/tDetails/:id",
-        loader: ({ params }) =>
-          fetch(`http://localhost:3000/addTask/${params.id}`),
-        Component: TaskDetails,
-      },
+
       {
         path: "/postedTask",
-        Component: PostedTask,
+        element: (
+          <Privateroute>
+            <PostedTask></PostedTask>
+          </Privateroute>
+        ),
       },
     ],
+  },
+  {
+    path: "/task-details/:id",
+    loader: ({ params }) => fetch(`http://localhost:3000/addTask/${params.id}`),
+    element: (
+      <Privateroute>
+        <TaskDetails></TaskDetails>
+      </Privateroute>
+    ),
   },
   {
     path: "/auth",

@@ -25,7 +25,7 @@ const BrowseTasks = () => {
               <p className="text-gray-600 text-sm">💰 Budget: ${task.budget}</p>
               <p className="text-gray-500 text-sm">📅 Deadline: {task.deadline}</p>
               <p className="text-sm text-gray-700">{task.description.slice(0, 80)}...</p>
-              <Link to={`/tDetails/${task._id}`}>
+              <Link to={`/task-details/${task._id}`}>
                 <button className="btn btn-sm btn-outline btn-primary mt-3 w-full">See Details</button>
               </Link>
             </div>

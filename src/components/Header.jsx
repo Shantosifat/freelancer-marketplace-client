@@ -1,7 +1,18 @@
-import React from "react";
+import React, { use } from "react";
 import { Link } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const Header = () => {
+  const { user, logOut } = use(AuthContext);
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        alert("Sign out Successful");
+      })
+      .catch((error) => {
+        alert(error);
+      });
+  };
   return (
     <header className=" shadow-md px-10 py-4 flex justify-between items-center">
       {/* left */}
@@ -37,19 +48,46 @@ const Header = () => {
         <Link to="/addTask" className=" hover:text-blue-600">
           Add Task
         </Link>
-        <Link to="/myTasks" className=" hover:text-blue-600">
+        <Link to="/postedTask" className=" hover:text-blue-600">
           My Posted Tasks
         </Link>
         <Link to="/browse" className=" hover:text-blue-600">
           Browse Tasks
         </Link>
       </nav>
-      {/* right */}
-      <nav>
-        <Link to="/auth/login" className="text-blue-500 hover:underline">
-          Login / Signup
-        </Link>
-      </nav>
+      {/* Right Section: User Info or Login Button */}
+      <div className="flex gap-3">
+        {user ? (
+          <>
+            <div className="relative group">
+              <img
+                src={user.photoURL}
+                alt="User"
+                className="w-14 h-12 rounded-full"
+              />
+              <div
+                className="absolute top-full mt-3 left-1/2 transform -translate-x-1/2 
+                              bg-gray-800 text-white text-sm rounded px-2 py-1 
+                              opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10"
+              >
+                <div>{user.displayName || "No Name"}</div>
+                <div>{user.email}</div>
+              </div>
+            </div>
+            <Link
+              to="/auth/login"
+              onClick={handleLogOut}
+              className="px-8 py-2 btn btn-primary btn-outline"
+            >
+              Log Out
+            </Link>
+          </>
+        ) : (
+          <Link to="/auth/login" className="text-blue-500 hover:underline">
+            Login / Signup
+          </Link>
+        )}
+      </div>
     </header>
   );
 };
