@@ -1,13 +1,14 @@
 import React, { use } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import Swal from "sweetalert2";
 
 const Header = () => {
   const { user, logOut } = use(AuthContext);
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        alert("Sign out Successful");
+        Swal.fire("Log Out Successfull!");
       })
       .catch((error) => {
         alert(error);

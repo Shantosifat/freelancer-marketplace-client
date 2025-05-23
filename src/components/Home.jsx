@@ -6,18 +6,21 @@ import FeaturedTasks from "./FeaturedTasks";
 
 const Home = () => {
   return (
-      <div>
+    <div>
+      <Banner />
 
-        <Banner />
-        <FeaturedTasks></FeaturedTasks>
-        {/* <FeaturedTasks /> */}
-        {/* Existing Hero Section here */}
-        <HowItWorks />
-        <WhyChooseUs />
-        {/* Other sections like Featured Tasks, Testimonials, etc. */}
+      {/* <FeaturedTasks /> */}
 
-      
+      <div className="bg-pink-200 py-10">
+        <div className="w-11/12 mx-auto">
+          <FeaturedTasks />
+        </div>
       </div>
+      {/* Existing Hero Section here */}
+      <HowItWorks />
+      <WhyChooseUs />
+      {/* Other sections like Featured Tasks, Testimonials, etc. */}
+    </div>
   );
 };
 

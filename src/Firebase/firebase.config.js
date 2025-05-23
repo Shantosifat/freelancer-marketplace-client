@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCVhHEsSI103ddoc2YkRi6fPnJIO9UXjWw",
-  authDomain: "freelancer-app-a2549.firebaseapp.com",
-  projectId: "freelancer-app-a2549",
-  storageBucket: "freelancer-app-a2549.firebasestorage.app",
-  messagingSenderId: "277452821069",
-  appId: "1:277452821069:web:2064a086e3632e711f8204"
+  apiKey:import.meta.env.ITE_apiKey,
+  authDomain:import.meta.env.VITE_authDomain,
+  projectId:import.meta.env.VITE_projectId,
+  storageBucket:import.meta.env.VITE_storageBucket,
+  messagingSenderId:import.meta.env.VITE_messagingSenderId,
+  appId:import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
