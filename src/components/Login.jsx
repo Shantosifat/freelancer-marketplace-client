@@ -1,10 +1,11 @@
 import React, { use, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 
 const Login = () => {
-  const { signIn } = use(AuthContext);
+  const { signIn, googleSign } = use(AuthContext);
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const handleLogin = (e) => {
     e.preventDefault();
@@ -17,6 +18,20 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         console.log(result.user);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  // google
+  const handleGoogleSignIn = () => {
+    
+    googleSign()
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+        navigate('/')
       })
       .catch((error) => {
         console.log(error);
@@ -56,6 +71,12 @@ const Login = () => {
             <a className="link link-hover">Forgot password?</a>
           </div>
           <button className="btn btn-neutral mt-4">Login</button>
+          <button
+                        onClick={handleGoogleSignIn}
+                        className="btn btn-secondary btn-outline w-full my-3"
+                      >
+                        <FaGoogle size={18}></FaGoogle> LogIn with Google
+                      </button>
           <p className="font-semibold text-center pt-4">
             Don't Have An Account?{" "}
             <Link

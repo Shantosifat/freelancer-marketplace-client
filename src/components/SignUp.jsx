@@ -1,10 +1,11 @@
 import React, { use, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 
 const SignUp = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, googleSign } = use(AuthContext);
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   // console.log(object);
   const handleSignUp = (e) => {
@@ -40,6 +41,20 @@ const SignUp = () => {
     createUser(email, password)
       .then((result) => {
         console.log(result.user);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  // google
+  const handleGoogleSignUp = () => {
+    
+    googleSign()
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+        navigate('/')
       })
       .catch((error) => {
         console.log(error);
@@ -100,6 +115,12 @@ const SignUp = () => {
           </div>
 
           <button className="btn btn-neutral mt-4">SignUp</button>
+          <button
+              onClick={handleGoogleSignUp}
+              className="btn btn-secondary btn-outline w-full my-3"
+            >
+              <FaGoogle size={18}></FaGoogle> SignUp with Google
+            </button>
           <div>
             <p className="font-semibold text-center text-xl pt-4">
               Already Have An Account ?{" "}

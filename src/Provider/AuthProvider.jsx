@@ -3,7 +3,9 @@ import app from "../Firebase/firebase.config";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  GoogleAuthProvider,
   signInWithEmailAndPassword,
+  signInWithPopup,
 } from "firebase/auth";
 
 export const AuthContext = createContext();
@@ -15,6 +17,12 @@ const AuthProvider = ({ children }) => {
   const createUser = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };
+//   / google SignIn
+  const provider = new GoogleAuthProvider();
+
+  const googleSign = () => {
+    return signInWithPopup(auth, provider);
+  };
 
   //  sign in/login
   const signIn = (email, password) => {
@@ -25,7 +33,8 @@ const AuthProvider = ({ children }) => {
     user,
     setUser,
     createUser,
-    signIn
+    signIn,
+    googleSign
   };
   return (
     <div>

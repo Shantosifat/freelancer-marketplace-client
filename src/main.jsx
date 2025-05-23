@@ -11,6 +11,9 @@ import AuthLayouts from "./layouts/AuthLayouts.jsx";
 import Login from "./components/Login.jsx";
 import SignUp from "./components/SignUp.jsx";
 import AuthProvider from "./Provider/AuthProvider.jsx";
+import PostedTask from "./components/PostedTask.jsx";
+import BrowseTask from "./components/BrowseTask.jsx";
+import TaskDetails from "./components/TaskDetails.jsx";
 
 const router = createBrowserRouter([
   {
@@ -22,6 +25,21 @@ const router = createBrowserRouter([
         path: "/addTask",
         Component: AddTask,
       },
+      {
+        path: "/browse",
+        loader:()=>fetch('http://localhost:3000/addTask'),
+        Component: BrowseTask,
+      },
+      {
+        path: "/tDetails",
+        loader:()=>fetch('http://localhost:3000/addTask/:id'),
+        Component: TaskDetails,
+      },
+      {
+        path: "/postedTask",
+        Component: PostedTask,
+      },
+     
     ],
   },
   {
