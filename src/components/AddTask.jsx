@@ -2,10 +2,6 @@ import React from "react";
 import Swal from "sweetalert2";
 
 const AddTask = () => {
-  const user = {
-    name: "John Doe", // Replace with auth context/user info
-    email: "john@example.com",
-  };
 
   const handleAddTask = (e) => {
     e.preventDefault();
@@ -16,7 +12,7 @@ const AddTask = () => {
 
     // Submit task to db
 
-    fetch("http://localhost:3000/addTask", {
+    fetch("https://freelance-marketplace-server-tau.vercel.app/addTask", {
       method: "POST",
       headers: {
         "content-type": "application/json",

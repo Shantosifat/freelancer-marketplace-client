@@ -4,7 +4,7 @@ const FeaturedTasks = () => {
   const [recentTasks, setRecentTasks] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/recentTasks")
+    fetch("https://freelance-marketplace-server-tau.vercel.app/recentTasks")
       .then((res) => res.json())
       .then((data) => setRecentTasks(data));
   }, []);
