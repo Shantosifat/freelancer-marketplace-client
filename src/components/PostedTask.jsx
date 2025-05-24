@@ -1,20 +1,18 @@
-import React, { useEffect, useState, use } from "react";
-import { Link } from "react-router";
+import React, { useEffect, useState, useContext } from "react";
+import { Link } from "react-router-dom";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 
 const PostedTask = () => {
-  const { user } = use(AuthContext);
+  const { user } = useContext(AuthContext);
   const [tasks, setTasks] = useState([]);
-  const [bidsCount, setBidsCount] = useState(
-    parseInt(localStorage.getItem("bidsCount")) || 0
-  );
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask?email=${user.email}`)
+      fetch(`http://localhost:3000/addTask?email=${user.email}`)
         .then((res) => res.json())
-        .then((data) => setTasks(data));
+        .then((data) => setTasks(data))
+        .catch((err) => console.error("Failed to fetch tasks:", err));
     }
   }, [user?.email]);
 
@@ -29,89 +27,71 @@ const PostedTask = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${id}`, {
+        fetch(`http://localhost:3000/addTask/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount) {
-              Swal.fire({
-                title: "Deleted!",
-                text: "Your file has been deleted.",
-                icon: "success",
-              });
-              const remainingData = tasks.filter((task) => task._id !== id);
-              setTasks(remainingData);
+              Swal.fire("Deleted!", "Task has been deleted.", "success");
+              const remaining = tasks.filter((task) => task._id !== id);
+              setTasks(remaining);
             }
           });
       }
     });
   };
 
-  const handleBidClick = () => {
-    const newCount = bidsCount + 1;
-    setBidsCount(newCount);
-    localStorage.setItem("bidsCount", newCount);
-  };
-
   return (
-    <div className="overflow-x-auto p-6">
-      <h2 className="text-2xl font-bold mb-2 text-center">
-        📋 Your Posted Tasks
-      </h2>
-      <p className="text-center text-green-500 font-medium mb-4">
-        You bid for {bidsCount} opportunities.
-      </p>
-
-      <table className="table w-full border shadow-md">
-        <thead className="bg-gray-100 text-gray-700">
-          <tr>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Deadline</th>
-            <th>Budget</th>
-            <th className="text-center">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {tasks.map((task) => (
-            <tr key={task._id} className="hover:bg-gray-50">
-              <td>{task.title}</td>
-              <td>{task.category}</td>
-              <td>{task.deadline}</td>
-              <td>${task.budget}</td>
-              <td className="space-x-2 text-center">
-                <Link to={`/updateTask/${task._id}`}>
-                  <button className="btn btn-sm bg-blue-600 text-white">
-                    Update
-                  </button>
-                </Link>
-                <button
-                  onClick={() => handleDelete(task._id)}
-                  className="btn btn-sm bg-red-500 text-white"
-                >
-                  Delete
-                </button>
-                
-                  <button
-                    onClick={handleBidClick}
-                    className="btn btn-sm bg-purple-600 text-white"
-                  >
-                    Bids
-                  </button>
-                
-              </td>
-            </tr>
-          ))}
-          {tasks.length === 0 && (
+    <div className="max-w-6xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-bold text-center mb-6">📋 My Posted Tasks</h2>
+      <div className="overflow-x-auto">
+        <table className="table-auto w-full border border-gray-200 shadow-sm">
+          <thead className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
             <tr>
-              <td colSpan="5" className="text-center text-gray-500 py-4">
-                No tasks found.
-              </td>
+              <th className="p-3 text-left">Title</th>
+              <th className="p-3 text-left">Category</th>
+              <th className="p-3 text-left">Deadline</th>
+              <th className="p-3 text-left">Budget</th>
+              <th className="p-3 text-center">Actions</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {tasks.length > 0 ? (
+              tasks.map((task) => (
+                <tr key={task._id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <td className="p-3">{task.title}</td>
+                  <td className="p-3">{task.category}</td>
+                  <td className="p-3">{task.deadline}</td>
+                  <td className="p-3">${task.budget}</td>
+                  <td className="p-3 text-center space-x-2">
+                    <Link to={`/update/${task._id}`}>
+                      <button className="btn btn-sm bg-blue-500 text-white px-3 py-1 rounded">Update</button>
+                    </Link>
+                    <button
+                      onClick={() => handleDelete(task._id)}
+                      className="btn btn-sm bg-red-500 text-white px-3 py-1 rounded"
+                    >
+                      Delete
+                    </button>
+                    <Link to={`/task-details/${task._id}`}>
+                      <button className="btn btn-sm bg-purple-600 text-white px-3 py-1 rounded">
+                        Bids
+                      </button>
+                    </Link>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="5" className="text-center text-gray-500 p-4">
+                  No tasks posted yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

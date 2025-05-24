@@ -41,20 +41,21 @@ const SignUp = () => {
     createUser(email, password)
       .then((result) => {
         console.log(result.user);
+        navigate('/')
       })
       .catch((error) => {
         console.log(error);
       });
+    form.reset();
   };
 
   // google
   const handleGoogleSignUp = () => {
-    
     googleSign()
       .then((result) => {
         const user = result.user;
         console.log(user);
-        navigate('/')
+        navigate("/");
       })
       .catch((error) => {
         console.log(error);
@@ -113,14 +114,19 @@ const SignUp = () => {
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
           </div>
+          <p className="text-sm text-red-600 mt-2">
+            For password verification, please ensure your password contains at
+            least one uppercase letter, one lowercase letter, and is a minimum
+            of 6 characters long.
+          </p>
 
           <button className="btn btn-neutral mt-4">SignUp</button>
           <button
-              onClick={handleGoogleSignUp}
-              className="btn btn-secondary btn-outline w-full my-3"
-            >
-              <FaGoogle size={18}></FaGoogle> SignUp with Google
-            </button>
+            onClick={handleGoogleSignUp}
+            className="btn btn-secondary btn-outline w-full my-3"
+          >
+            <FaGoogle size={18}></FaGoogle> SignUp with Google
+          </button>
           <div>
             <p className="font-semibold text-center text-xl pt-4">
               Already Have An Account ?{" "}

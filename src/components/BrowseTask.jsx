@@ -2,7 +2,7 @@ import { Link, useLoaderData } from "react-router";
 
 const BrowseTasks = () => {
     const allTasks = useLoaderData()
-    // console.log(allTasks);
+    console.log(allTasks);
 
   return (
     <div className="p-6 md:p-12 lg:p-16">

@@ -14,21 +14,9 @@ const AddTask = () => {
     const taskdata = Object.fromEntries(formData.entries());
     console.log(taskdata);
 
-    // const newTask = {
-    //   title: form.title.value,
-    //   category: form.category.value,
-    //   description: form.description.value,
-    //   deadline: form.deadline.value,
-    //   budget: form.budget.value,
-    //   name: user.name,
-    //   email: user.email,
-    // };
-
-    // console.log(newTask);
-
     // Submit task to db
 
-    fetch("https://freelance-marketplace-server-tau.vercel.app/addTask", {
+    fetch("http://localhost:3000/addTask", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -38,14 +26,14 @@ const AddTask = () => {
       .then((res) => res.json())
       .then((data) => {
         // console.log("after added task", data);
-         if (data.insertedId) {
+        if (data.insertedId) {
           console.log("Added Successfully");
           Swal.fire({
             title: "Task Added Successfully",
             icon: "success",
             draggable: true,
           });
-          form.reset()
+          form.reset();
         }
       });
   };
@@ -149,7 +137,7 @@ const AddTask = () => {
 
         {/* Submit Button */}
         <button type="submit" className="btn btn-primary w-full mt-6">
-           Add Task
+          Add Task
         </button>
       </form>
     </div>

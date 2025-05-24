@@ -14,8 +14,11 @@ If you are developing a production application, we recommend using TypeScript wi
 
 
 # 🧠 TaskWave - Smart Task Posting Platform
+Website name - SkillLink
 
 **Live Site URL:** [https://your-live-site-url.com](https://your-live-site-url.com)
+
+Website name - SkillLink
 
 ## 🚀 Overview
 TaskWave is a dynamic web application where users can post tasks, manage them, and receive bids from interested candidates. The platform is designed for productivity and collaboration, especially for freelance-style task assignments.

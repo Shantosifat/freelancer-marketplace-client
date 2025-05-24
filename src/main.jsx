@@ -33,12 +33,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/browse",
-        loader: () => fetch("https://freelance-marketplace-server-tau.vercel.app/addTask"),
+        loader: () => fetch("http://localhost:3000/addTask"),
         Component: BrowseTask,
       },
       {
-        path:'/updateTask/:id',
-        loader: ({ params }) => fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${params.id}`),
+        path:'/update/:id',
+        loader: ({ params }) => fetch(`http://localhost:3000/addTask/${params.id}`),
         Component: UpdateDetails
       },
 
@@ -54,7 +54,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/task-details/:id",
-    loader: ({ params }) => fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${params.id}`),
+    loader: ({ params }) => fetch(`http://localhost:3000/addTask/${params.id}`),
     element: (
       <Privateroute>
         <TaskDetails></TaskDetails>

@@ -1,9 +1,10 @@
 import React from "react";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 
 const UpdateDetails = () => {
   const data = useLoaderData();
+  const navigate = useNavigate();
   const { _id, title, category, deadline, budget, description, name, email } =
     data;
   const handleUpdatedTask = (e) => {
@@ -14,7 +15,7 @@ const UpdateDetails = () => {
     console.log(updatedData);
 
     // send updated data to the db
-    fetch(`https://freelance-marketplace-server-tau.vercel.app/addTask/${_id}`, {
+    fetch(`http://localhost:3000/addTask/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",
@@ -33,13 +34,13 @@ const UpdateDetails = () => {
             timer: 1500,
           });
         }
+        navigate('/postedTask')
       });
   };
   return (
     <div className="p-6 md:p-16">
       <div className="text-center space-y-4 mb-10">
         <h2 className="text-3xl md:text-4xl font-bold">📝 Update Task</h2>
-        <h1>total {}</h1>
       </div>
 
       <form onSubmit={handleUpdatedTask} className="space-y-6">

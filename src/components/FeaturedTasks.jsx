@@ -22,11 +22,11 @@ const FeaturedTasks = () => {
           {recentTasks.map((task) => (
             <div key={task._id} className="border p-4 shadow rounded-md">
               <h3 className="text-xl font-semibold">{task.title}</h3>
-              <p className="text-gray-600">
+              <p className="text-gray-400">
                 Deadline: {new Date(task.deadline).toLocaleDateString()}
               </p>
-              <p className="text-gray-600">Category: {task.category}</p>
-              <p className="text-gray-700 font-medium mt-2">
+              <p className="text-gray-400">Category: {task.category}</p>
+              <p className="text-gray-400 font-medium mt-2">
                 Budget: ${task.budget}
               </p>
             </div>

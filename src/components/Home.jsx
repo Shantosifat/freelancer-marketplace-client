@@ -11,7 +11,7 @@ const Home = () => {
 
       {/* <FeaturedTasks /> */}
 
-      <div className="bg-pink-200 py-10">
+      <div className="bg-slate-50 dark:bg-slate-800 py-10">
         <div className="w-11/12 mx-auto">
           <FeaturedTasks />
         </div>

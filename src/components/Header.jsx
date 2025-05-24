@@ -57,31 +57,32 @@ const Header = () => {
         </Link>
       </nav>
       {/* Right Section: User Info or Login Button */}
-      <div className="flex gap-3">
+      <div className="flex gap-3 items-center">
         {user ? (
           <>
             <div className="relative group">
               <img
-                src={user.photoURL}
+                src={
+                  user.photo || "https://i.postimg.cc/1tW7zfk7/IMG-1058.jpg"
+                } 
                 alt="User"
-                className="w-14 h-12 rounded-full"
+                className="w-12 h-12 rounded-full object-cover border-2 border-blue-500"
               />
               <div
-                className="absolute top-full mt-3 left-1/2 transform -translate-x-1/2 
-                              bg-gray-800 text-white text-sm rounded px-2 py-1 
-                              opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10"
+                className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 
+            bg-gray-800 text-white text-sm rounded px-3 py-1 
+            opacity-0 group-hover:opacity-100 transition-opacity 
+            whitespace-nowrap z-10"
               >
-                <div>{user.displayName || "No Name"}</div>
-                <div>{user.email}</div>
+                {user.displayName || "No Name"}
               </div>
             </div>
-            <Link
-              to="/auth/login"
+            <button
               onClick={handleLogOut}
-              className="px-8 py-2 btn btn-primary btn-outline"
+              className="btn btn-outline btn-primary px-6 py-2"
             >
               Log Out
-            </Link>
+            </button>
           </>
         ) : (
           <Link to="/auth/login" className="text-blue-500 hover:underline">
