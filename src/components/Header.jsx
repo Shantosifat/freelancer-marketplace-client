@@ -1,16 +1,18 @@
 import React, { useState, use } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 
 const Header = () => {
   const { user, logOut } = use(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate()
 
   const handleLogOut = () => {
     logOut()
       .then(() => {
         Swal.fire("Log Out Successful!");
+        navigate('/auth/login')
       })
       .catch((error) => {
         alert(error);
