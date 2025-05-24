@@ -142,26 +142,3 @@ const AddTask = () => {
 
 export default AddTask;
 
-{
-  /* <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
-            <label className="label">User Name</label>
-            <input
-              type="text"
-              value=''
-              readOnly
-              className="input w-full bg-gray-100"
-              name="name"
-            />
-          </fieldset>
-
-          <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
-            <label className="label">User Email</label>
-            <input
-              type="email"
-              value=''
-              readOnly
-              className="input w-full bg-gray-100"
-              name="email"
-            />
-          </fieldset> */
-}

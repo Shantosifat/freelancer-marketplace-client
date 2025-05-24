@@ -1,4 +1,3 @@
-// Footer.jsx
 import {
   FaFacebookF,
   FaTwitter,
@@ -24,7 +23,10 @@ const Footer = () => {
           </p>
           <p>
             Phone:{" "}
-            <a href="mobile:+8801633012103" className="text-blue-400 hover:underline">
+            <a
+              href="mobile:+8801633012103"
+              className="text-blue-400 hover:underline"
+            >
               01633012103
             </a>
           </p>

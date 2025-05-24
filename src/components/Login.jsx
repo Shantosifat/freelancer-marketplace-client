@@ -57,14 +57,14 @@ const Login = () => {
           <div className="relative mb-3">
             <input
               name="password"
-              type={showPassword ? "text" : "password"} // ← toggle input type
+              type={showPassword ? "text" : "password"}
               className="input w-full pr-12"
               placeholder="Password"
               required
             />
             <span
               className="absolute inset-y-0 right-3 flex items-center cursor-pointer"
-              onClick={() => setShowPassword(!showPassword)} // ← toggle state
+              onClick={() => setShowPassword(!showPassword)} 
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}

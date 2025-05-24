@@ -43,7 +43,7 @@ const Banner = () => {
       className="relative w-full h-[300px] md:h-[450px] lg:h-[500px] overflow-hidden cursor-pointer"
       onClick={handleClick}
     >
-      {/* ✅ Typewriter Section - ADDED */}
+      {/* Typewriter Section - ADDED  */}
       <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20 text-white text-xl md:text-3xl font-semibold bg-black/50 px-4 py-2 rounded-md shadow-lg">
         <Typewriter
           words={[
