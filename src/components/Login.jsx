@@ -23,8 +23,8 @@ const Login = () => {
         navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
-        // alert('error');
-        Swal.fire("Firebase: Error (auth/invalid-credential).");
+        console.log(error);
+        
       });
   };
 
@@ -34,6 +34,7 @@ const Login = () => {
       .then((result) => {
         const user = result.user;
         console.log(user);
+        navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
         console.log(error);
